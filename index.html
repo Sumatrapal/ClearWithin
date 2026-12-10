@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F5F2">
+    <title>ClearWithin - A quiet space for clarity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <button class="brand" type="button" data-view="landing" aria-label="Go to welcome page">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>ClearWithin</span>
+            </button>
+            <nav class="main-nav" aria-label="Main navigation">
+                <button type="button" data-view="reflection">Reflect</button>
+                <button type="button" data-view="tools">Tools</button>
+                <button type="button" data-view="saved">Saved</button>
+                <button type="button" data-view="settings" aria-label="Open settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.04 1.56V19.6h-2v-.08a1.7 1.7 0 0 0-1.04-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.4 15a1.7 1.7 0 0 0-1.56-1.04H7.7v-2h.14A1.7 1.7 0 0 0 9.4 10.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.42 7.54l.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 13.4 6.38V6.3h2v.08a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.04h.14v2H20.96A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="landing-view" class="view landing-view active" aria-labelledby="landing-title">
+                <div class="landing-copy">
+                    <p class="eyebrow">A quiet space for clearer thinking</p>
+                    <h1 id="landing-title">Sometimes, clarity begins with understanding what is going on within.</h1>
+                    <p class="landing-lede">Untangle your thoughts, explore your perspective, and find your own clarity.</p>
+                    <div class="landing-actions">
+                        <button class="primary-button" type="button" data-view="reflection">Begin reflecting</button>
+                        <button class="text-button" type="button" id="explore-button">Explore ClearWithin <span aria-hidden="true">↓</span></button>
+                    </div>
+                </div>
+                <svg class="brand-illustration landing-illustration" viewBox="0 0 320 320" aria-hidden="true">
+                    <path class="illustration-wash" d="M167 29c67 3 121 55 122 121 1 71-52 126-119 137-72 12-135-40-140-108C24 102 83 25 167 29Z"/>
+                    <circle class="illustration-sun" cx="222" cy="83" r="20"/>
+                    <path class="illustration-line" d="M76 236c17-16 31-23 49-23 24 0 37 15 56 15 18 0 33-14 54-37"/>
+                    <path class="illustration-line" d="M104 250c13-8 22-12 34-12 18 0 27 10 43 10 14 0 25-8 37-20"/>
+                    <path class="illustration-line illustration-accent" d="M133 210c-9-24-4-48 13-65 13-14 30-20 47-18-8 17-11 34-7 51 3 13 10 22 21 29"/>
+                    <path class="illustration-line" d="M148 204c6-18 17-34 34-48"/>
+                    <path class="illustration-line illustration-accent" d="M119 181c-20-4-34-17-39-36 19-1 35 4 47 17"/>
+                    <path class="illustration-line" d="M129 198c-8-17-22-29-42-37"/>
+                    <circle class="illustration-dot" cx="73" cy="97" r="4"/>
+                    <circle class="illustration-dot" cx="263" cy="178" r="3"/>
+                </svg>
+                <div class="landing-note" id="explore-note">
+                    <p>ClearWithin listens first, then helps you separate facts, fears, expectations, and possibilities—one thoughtful question at a time.</p>
+                </div>
+            </section>
+
+            <section id="reflection-view" class="view reflection-view" aria-labelledby="reflection-title">
+                <div class="reflection-header">
+                    <div>
+                        <p class="eyebrow">Private reflection</p>
+                        <h1 id="reflection-title">What is on your mind?</h1>
+                        <p class="reflection-prototype-note">Prototype guide: these prompts are scripted examples, not AI understanding or professional advice.</p>
+                    </div>
+                    <button class="secondary-button" type="button" id="new-reflection-button">New reflection</button>
+                </div>
+                <div class="conversation-controls">
+                    <label>Mode
+                        <select id="reflection-mode">
+                            <option value="free">Free expression</option>
+                            <option value="guided">Guided reflection</option>
+                            <option value="decision">Decision support</option>
+                        </select>
+                    </label>
+                    <label>Voice
+                        <select id="conversation-personality">
+                            <option value="balanced">Balanced</option>
+                            <option value="gentle">Gentle guide</option>
+                            <option value="mirror">Reflective mirror</option>
+                            <option value="direct">Clear and direct</option>
+                        </select>
+                    </label>
+                    <button class="text-button" type="button" id="checkin-toggle">Add emotional check-in</button>
+                </div>
+                <div id="checkin-panel" class="checkin-panel" hidden>
+                    <p>How are you feeling right now?</p>
+                    <div class="checkin-options" role="group" aria-label="Current feeling">
+                        <button type="button" data-feeling="Calm">Calm</button>
+                        <button type="button" data-feeling="Confused">Confused</button>
+                        <button type="button" data-feeling="Overwhelmed">Overwhelmed</button>
+                        <button type="button" data-feeling="Anxious">Anxious</button>
+                        <button type="button" data-feeling="Hopeful">Hopeful</button>
+                        <button type="button" data-feeling="Something else">Something else</button>
+                    </div>
+                </div>
+                <div class="chat-shell">
+                    <div id="chat" class="chat-box" role="log" aria-live="polite" aria-label="Reflection conversation"></div>
+                    <div id="typing-indicator" class="typing-indicator" aria-label="ClearWithin is responding" hidden>
+                        <svg class="loading-drawing" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 17c7-13 12-13 17 0s10 7 15-7"/><path d="M22 17c2-7 6-10 12-11"/></svg>
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="input-area">
+                        <label class="sr-only" for="user-input">Write your thoughts</label>
+                        <textarea id="user-input" rows="3" maxlength="3000" placeholder="Write whatever feels present..."></textarea>
+                        <button id="send-button" type="button" aria-label="Send reflection">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-5 14-2.5-5L5 12Z"/><path d="m11.5 14 4-5"/></svg>
+                        </button>
+                    </div>
+                    <p id="input-error" class="input-error" role="alert"></p>
+                    <p class="privacy-note">Prototype guide · Scripted responses, not AI · Reflections are stored only on this device.</p>
+                </div>
+            </section>
+
+            <section id="summary-view" class="view summary-view" aria-labelledby="summary-title">
+                <div class="summary-card">
+                    <div class="summary-heading">
+                        <div>
+                            <p class="eyebrow">Your reflection summary</p>
+                            <h1 id="summary-title">A moment of clearer perspective</h1>
+                        </div>
+                        <svg class="section-illustration summary-illustration" viewBox="0 0 100 80" aria-hidden="true"><path class="illustration-line" d="M17 61c16-25 34-38 62-42M25 67c18-9 37-11 60-8"/><circle class="illustration-sun" cx="70" cy="27" r="13"/><path class="illustration-line illustration-accent" d="M27 48c7-13 18-21 32-24"/></svg>
+                    </div>
+                    <p class="summary-intro">This is a reflection of what seems present—not a conclusion or an instruction.</p>
+                    <div id="summary-content" class="summary-content"></div>
+                    <div class="summary-actions">
+                        <button class="primary-button" type="button" id="save-summary-button">Save reflection</button>
+                        <button class="text-button" type="button" id="continue-reflection-button">Continue reflecting</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tools-view" class="view tools-view" aria-labelledby="tools-title">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Clarity tools</p>
+                        <h1 id="tools-title">Choose what would help now</h1>
+                    </div>
+                </div>
+                <div class="tool-grid">
+                    <button type="button" data-view="untangler"><svg class="tool-card-art" viewBox="0 0 56 48" aria-hidden="true"><path class="illustration-line illustration-accent" d="M4 10c20-12 5 27 23 14s3 19 24 11"/><path class="illustration-line" d="M34 9h15M36 17h13"/></svg><strong>Thought Untangler</strong><span>Organize facts, fears, desires, and expectations.</span></button>
+                    <button type="button" data-view="fact-fear"><svg class="tool-card-art" viewBox="0 0 56 48" aria-hidden="true"><path class="illustration-line" d="M7 39h9V11h25M16 25h25"/><circle class="illustration-dot" cx="16" cy="25" r="3"/><path class="illustration-line illustration-accent" d="m38 7 5 4-5 4m0 6 5 4-5 4"/></svg><strong>Fact vs Fear</strong><span>Separate evidence from assumptions and concerns.</span></button>
+                    <button type="button" data-view="decision"><svg class="tool-card-art" viewBox="0 0 56 48" aria-hidden="true"><path class="illustration-line" d="M6 39h10c7 0 10-3 10-10V18c0-6 3-9 9-9h13M26 29v4c0 6 3 9 9 9h13"/><path class="illustration-line illustration-accent" d="m43 5 5 4-5 4m0 16 5 4-5 4"/></svg><strong>Decision Workspace</strong><span>Compare options against what matters to you.</span></button>
+                    <button type="button" data-view="perspective"><svg class="tool-card-art" viewBox="0 0 56 48" aria-hidden="true"><path class="illustration-line" d="M4 24c7-10 15-15 24-15s17 5 24 15c-7 10-15 15-24 15S11 34 4 24Z"/><circle class="illustration-line illustration-accent" cx="28" cy="24" r="7"/></svg><strong>Perspective Switch</strong><span>Look at the situation through another lens.</span></button>
+                    <button type="button" data-view="values"><svg class="tool-card-art" viewBox="0 0 56 48" aria-hidden="true"><path class="illustration-line" d="M28 43V20m0 14c-11 0-17-7-17-17 10 0 17 5 18 13m-1-8c1-10 8-16 18-16 0 10-5 17-15 19"/><path class="illustration-line illustration-accent" d="M28 39c-5-7-10-10-17-9"/></svg><strong>Values Profile</strong><span>Identify and rank what matters most.</span></button>
+                    <button type="button" data-view="actions"><svg class="tool-card-art" viewBox="0 0 56 48" aria-hidden="true"><path class="illustration-line" d="M8 25h9l5 8 10-17 5 9h11"/><circle class="illustration-dot" cx="8" cy="25" r="2"/><circle class="illustration-dot" cx="48" cy="25" r="2"/></svg><strong>Small Steps</strong><span>Turn understanding into optional action.</span></button>
+                    <button type="button" data-view="insights"><svg class="tool-card-art" viewBox="0 0 56 48" aria-hidden="true"><path class="illustration-line" d="M8 38V10h12v10h14v10h14"/><circle class="illustration-dot" cx="20" cy="20" r="2.5"/><circle class="illustration-dot" cx="34" cy="30" r="2.5"/><path class="illustration-line illustration-accent" d="M34 10h13v9"/></svg><strong>Personal Insights</strong><span>Review recurring themes only with your permission.</span></button>
+                </div>
+            </section>
+
+            <section id="insights-view" class="view tool-view" aria-labelledby="insights-title">
+                <div class="tool-header"><div><p class="eyebrow">Personal Insights</p><h1 id="insights-title">Recurring themes</h1></div><svg class="tool-illustration insights-illustration" viewBox="0 0 120 90" aria-hidden="true"><path class="illustration-line" d="M16 69V20h25v18h25v18h34"/><circle class="illustration-dot" cx="41" cy="38" r="4"/><circle class="illustration-dot" cx="66" cy="56" r="4"/><path class="illustration-line illustration-accent" d="M66 20h28v18"/></svg><button class="text-button" type="button" data-view="tools">Back to tools</button></div>
+                <div id="insights-content"></div>
+            </section>
+
+            <section id="untangler-view" class="view tool-view" aria-labelledby="untangler-title">
+                <div class="tool-header"><div><p class="eyebrow">Thought Untangler</p><h1 id="untangler-title">Give the thoughts some shape</h1></div><svg class="tool-illustration untangler-illustration" viewBox="0 0 120 90" aria-hidden="true"><path class="illustration-line illustration-accent" d="M8 16c43-22 8 45 45 25s3 38 58 26"/><path class="illustration-line" d="M10 73c13-15 21-16 34-11 13 5 20 1 30-8"/><path class="illustration-line" d="M79 18h29M79 32h22M79 46h27"/><circle class="illustration-dot" cx="62" cy="40" r="3"/></svg><button class="text-button" type="button" data-view="tools">Back to tools</button></div>
+                <label class="full-label" for="untangler-input">Paste or write what feels tangled</label>
+                <textarea id="untangler-input" class="wide-textarea" rows="6" placeholder="Describe the situation in your own words..."></textarea>
+                <button class="primary-button" type="button" id="untangle-button">Organize this reflection</button>
+                <div id="untangler-result" class="category-editor"></div>
+            </section>
+
+            <section id="fact-fear-view" class="view tool-view" aria-labelledby="fact-fear-title">
+                <div class="tool-header"><div><p class="eyebrow">Fact vs Fear</p><h1 id="fact-fear-title">What is known, assumed, or feared?</h1></div><svg class="tool-illustration fact-fear-illustration" viewBox="0 0 120 90" aria-hidden="true"><path class="illustration-line" d="M10 72h19V18h68M29 45h68"/><path class="illustration-line illustration-accent" d="m88 11 8 7-8 7m0 13 8 7-8 7"/><circle class="illustration-dot" cx="29" cy="45" r="4"/></svg><button class="text-button" type="button" data-view="tools">Back to tools</button></div>
+                <div class="evidence-grid">
+                    <label>What do I know?<textarea id="known-input"></textarea></label>
+                    <label>What am I assuming?<textarea id="assumed-input"></textarea></label>
+                    <label>What am I afraid might happen?<textarea id="fear-input"></textarea></label>
+                    <label>What evidence supports this?<textarea id="support-input"></textarea></label>
+                    <label>What evidence challenges this?<textarea id="challenge-input"></textarea></label>
+                    <label>What information is missing?<textarea id="missing-input"></textarea></label>
+                </div>
+                <button class="primary-button" type="button" id="save-fact-fear">Save analysis</button>
+            </section>
+
+            <section id="decision-view" class="view tool-view" aria-labelledby="decision-title">
+                <div class="tool-header"><div><p class="eyebrow">Decision Workspace</p><h1 id="decision-title">Compare the options</h1></div><svg class="tool-illustration decision-illustration" viewBox="0 0 120 90" aria-hidden="true"><path class="illustration-line" d="M13 73h22c10 0 15-5 15-15V33c0-10 5-15 15-15h39"/><path class="illustration-line illustration-accent" d="M50 58v10c0 10 5 15 15 15h39"/><path class="illustration-line" d="m96 12 9 6-9 6M96 60l9 8-9 8"/><circle class="illustration-dot" cx="50" cy="58" r="4"/></svg><button class="text-button" type="button" data-view="tools">Back to tools</button></div>
+                <div class="decision-form">
+                    <label class="full-label">Decision title<input id="decision-name" type="text" placeholder="What decision are you considering?"></label>
+                    <div id="decision-options" class="decision-options"></div>
+                    <button class="text-button" type="button" id="add-option-button">+ Add another option</button>
+                    <label class="full-label">Priorities<textarea id="decision-priorities" rows="3" placeholder="For example: stability, growth, family responsibilities"></textarea></label>
+                    <button class="primary-button" type="button" id="save-decision">Save decision</button>
+                </div>
+            </section>
+
+            <section id="perspective-view" class="view tool-view" aria-labelledby="perspective-title">
+                <div class="tool-header"><div><p class="eyebrow">Perspective Switch</p><h1 id="perspective-title">Try another lens</h1></div><svg class="tool-illustration perspective-illustration" viewBox="0 0 120 90" aria-hidden="true"><path class="illustration-line" d="M11 45c14-19 28-28 48-28s34 9 50 28c-16 19-30 28-50 28S25 64 11 45Z"/><circle class="illustration-line" cx="59" cy="45" r="13"/><path class="illustration-line illustration-accent" d="M59 32c8 5 12 12 11 20-1 7-6 12-13 13"/></svg><button class="text-button" type="button" data-view="tools">Back to tools</button></div>
+                <div class="perspective-card">
+                    <p id="perspective-question"></p>
+                    <textarea id="perspective-answer" rows="5" placeholder="Write from this perspective..."></textarea>
+                    <button class="primary-button" type="button" id="another-perspective">Explore another perspective</button>
+                </div>
+            </section>
+
+            <section id="values-view" class="view tool-view" aria-labelledby="values-title">
+                <div class="tool-header"><div><p class="eyebrow">Values Profile</p><h1 id="values-title">What matters to you?</h1></div><svg class="tool-illustration values-illustration" viewBox="0 0 120 90" aria-hidden="true"><path class="illustration-line" d="M59 78V33M59 57C39 57 25 44 24 25c18 0 31 8 35 23M59 48c2-19 15-31 34-33 0 19-10 33-29 37"/><path class="illustration-line illustration-accent" d="M58 67c-7-11-18-16-32-14M60 59c8-11 19-17 33-18"/></svg><button class="text-button" type="button" data-view="tools">Back to tools</button></div>
+                <p>Select values that feel important, then rank them by priority.</p>
+                <div id="values-options" class="values-options"></div>
+                <button class="primary-button" type="button" id="save-values">Save values</button>
+            </section>
+
+            <section id="actions-view" class="view tool-view" aria-labelledby="actions-title">
+                <div class="tool-header"><div><p class="eyebrow">Small Steps</p><h1 id="actions-title">One useful next step</h1></div><svg class="tool-illustration actions-illustration" viewBox="0 0 120 90" aria-hidden="true"><path class="illustration-line" d="M18 72h84M28 72V53c0-10 6-16 16-16h12M56 37c0-12 7-19 19-19h17"/><path class="illustration-line illustration-accent" d="M71 37c0-9 5-15 14-18M37 53c0-8 4-13 11-16"/><circle class="illustration-dot" cx="28" cy="72" r="4"/></svg><button class="text-button" type="button" data-view="tools">Back to tools</button></div>
+                <div class="action-form">
+                    <input id="action-title" type="text" placeholder="Action title">
+                    <input id="action-due" type="date" aria-label="Optional due date">
+                    <button class="primary-button" type="button" id="add-action">Add step</button>
+                </div>
+                <div id="actions-list" class="actions-list"></div>
+            </section>
+
+            <section id="saved-view" class="view saved-view" aria-labelledby="saved-title">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Your private space</p>
+                        <h1 id="saved-title">Saved reflections</h1>
+                    </div>
+                    <button class="primary-button" type="button" data-view="reflection">New reflection</button>
+                </div>
+                <div class="library-search">
+                    <label class="sr-only" for="reflection-search">Search saved reflections</label>
+                    <input id="reflection-search" type="search" placeholder="Search reflections">
+                </div>
+                <div id="saved-list" class="saved-list"></div>
+            </section>
+
+            <section id="settings-view" class="view settings-view" aria-labelledby="settings-title">
+                <div class="settings-card">
+                    <svg class="section-illustration settings-illustration" viewBox="0 0 100 80" aria-hidden="true"><path class="illustration-line" d="M50 72V28M50 53C34 53 24 43 23 28c14 0 24 7 28 19M50 43c2-15 12-24 27-25 0 15-8 25-24 28"/><path class="illustration-line illustration-accent" d="M49 63c-6-9-13-13-23-12"/></svg>
+                    <p class="eyebrow">Personalize the space</p>
+                    <h1 id="settings-title">How should ClearWithin speak with you?</h1>
+                    <p>Choose a default. The reflection process remains the same.</p>
+                    <fieldset class="personality-options">
+                        <legend class="sr-only">Communication style</legend>
+                        <label>
+                            <input type="radio" name="personality" value="balanced" checked>
+                            <span><strong>Balanced companion</strong><small>Warm, thoughtful, honest, and practical.</small></span>
+                        </label>
+                        <label>
+                            <input type="radio" name="personality" value="gentle">
+                            <span><strong>Gentle guide</strong><small>Soft and nurturing, with room to breathe.</small></span>
+                        </label>
+                        <label>
+                            <input type="radio" name="personality" value="mirror">
+                            <span><strong>Reflective mirror</strong><small>Observes patterns and helps you hear your own thinking.</small></span>
+                        </label>
+                        <label>
+                            <input type="radio" name="personality" value="direct">
+                            <span><strong>Clear and direct</strong><small>Concise, practical, and willing to challenge assumptions.</small></span>
+                        </label>
+                    </fieldset>
+                    <p class="prototype-note">This prototype uses a scripted reflection flow. It does not use a live AI service.</p>
+                    <div class="settings-section">
+                        <h2>Privacy and data</h2>
+                        <label class="toggle-row"><input id="pattern-permission" type="checkbox"> Allow optional pattern analysis across my saved reflections</label>
+                        <div class="settings-actions">
+                            <button class="secondary-button" type="button" id="export-data">Export my data</button>
+                            <button class="danger-button" type="button" id="delete-data">Delete saved reflections</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
